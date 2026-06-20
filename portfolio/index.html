@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tresor Nzerhumana — Engineering Projects</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper:    #FAFAF6;
+    --paper-2:  #F1F0EA;
+    --ink:      #21242B;
+    --navy:     #1B3A5C;
+    --steel:    #5C7A94;
+    --rule:     #D8D5CB;
+    --accent:   #C8622D;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 1.75rem;
+  }
+
+  /* ───────── NAV ───────── */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,250,246,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.75rem;
+    max-width: 980px; margin: 0 auto;
+  }
+  .nav-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+  }
+  .nav-name b { color: var(--ink); font-weight: 500; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--steel); text-decoration: none; font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ───────── HERO ───────── */
+  #hero {
+    padding: 5.5rem 0 4rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 1.1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-tag::before { content: ''; width: 26px; height: 1px; background: var(--accent); }
+  h1.hero-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+    line-height: 1.08;
+    color: var(--navy);
+    max-width: 700px;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin-top: 1.3rem;
+    font-size: 1.05rem;
+    color: #51565F;
+    max-width: 560px;
+    line-height: 1.65;
+  }
+  .hero-meta {
+    margin-top: 2.1rem;
+    display: flex; gap: 2.2rem; flex-wrap: wrap;
+  }
+  .meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; color: var(--steel);
+  }
+  .meta-item span {
+    display: block; font-family: 'Inter', sans-serif;
+    font-size: 0.92rem; color: var(--ink); font-weight: 500; margin-top: 0.2rem;
+  }
+
+  /* ───────── SECTION LABELS ───────── */
+  .section-pad { padding: 4.2rem 0; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+  h2.section-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .section-intro {
+    color: #5A5F68; max-width: 600px; line-height: 1.6; font-size: 0.98rem;
+  }
+
+  /* ───────── GALLERY ───────── */
+  #gallery { border-top: 1px solid var(--rule); }
+
+  .project {
+    border-top: 1px solid var(--rule);
+    padding: 3.2rem 0;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.8rem;
+    align-items: center;
+  }
+  .project:first-of-type { border-top: none; }
+  .project.reverse { grid-template-columns: 1.15fr 0.85fr; }
+  .project.reverse .project-figure { order: 2; }
+  .project.reverse .project-body { order: 1; }
+
+  .project-figure {
+    position: relative;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 0.6rem;
+  }
+  .project-figure::before, .project-figure::after,
+  .corner-tl, .corner-br { display: none; }
+  .frame-tick {
+    position: absolute; width: 9px; height: 9px;
+    border: 1px solid var(--steel); opacity: 0.55;
+  }
+  .frame-tick.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .frame-tick.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .project-figure img {
+    display: block; width: 100%; height: 280px;
+    object-fit: contain;
+    background: #fff;
+  }
+  .figure-cap {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; color: var(--steel);
+    margin-top: 0.55rem; letter-spacing: 0.03em;
+  }
+
+  .project-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  h3.project-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+  .project-desc {
+    font-size: 0.96rem; line-height: 1.65; color: #43474F;
+    margin-bottom: 1.1rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; padding: 0.25rem 0.55rem;
+    background: var(--paper-2); color: var(--navy);
+    border: 1px solid var(--rule); letter-spacing: 0.02em;
+  }
+
+  /* Sub-strip of extra images within a project */
+  .strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem; margin-top: 0.9rem;
+  }
+  .strip img {
+    width: 100%; height: 110px; object-fit: contain;
+    background: #fff; border: 1px solid var(--rule); padding: 0.3rem;
+  }
+
+  /* ───────── ABOUT ───────── */
+  #about { border-top: 1px solid var(--rule); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: #43474F; line-height: 1.75; font-size: 0.98rem; margin-bottom: 1rem;
+  }
+  .skills-list { list-style: none; }
+  .skills-list li {
+    display: flex; justify-content: space-between;
+    padding: 0.65rem 0; border-bottom: 1px solid var(--rule);
+    font-size: 0.88rem;
+  }
+  .skills-list li span:first-child { color: var(--ink); font-weight: 500; }
+  .skills-list li span:last-child {
+    font-family: 'IBM Plex Mono', monospace; color: var(--steel); font-size: 0.76rem;
+  }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.4rem 0 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--steel);
+  }
+  .footer-links { display: flex; gap: 1.4rem; }
+  .footer-links a {
+    font-size: 0.78rem; color: var(--navy); text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .footer-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ───────── RESPONSIVE ───────── */
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .project, .project.reverse {
+      grid-template-columns: 1fr; gap: 1.4rem;
+    }
+    .project.reverse .project-figure,
+    .project.reverse .project-body { order: initial; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 1.4rem; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="nav-name"><b>Tresor Nzerhumana</b> · Mechanical Engineering</div>
+    <ul class="nav-links">
+      <li><a href="#gallery">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-tag">University of Kentucky · Mechanical Engineering</div>
+    <h1 class="hero-title">Engineering Projects</h1>
+    <p class="hero-sub">
+      A collection of design, modeling, and build work spanning CAD assembly drawings,
+      mechatronic systems, and embedded sensing — built in Creo Parametric, Onshape,
+      Arduino, and MATLAB.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">Tools<span>Creo · Onshape · Arduino · MATLAB</span></div>
+      <div class="meta-item">Focus<span>CAD &amp; Mechatronics</span></div>
+      <div class="meta-item">Projects<span>03 featured</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section-pad">
+  <div class="wrap">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-intro">Three projects from coursework and independent build — a valve
+      assembly redesign, a remote board-game mover, and a material-sensing device.</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- PROJECT 1: VALVE ASSEMBLY -->
+    <article class="project">
+      <div class="project-figure">
+        <span class="frame-tick tl"></span><span class="frame-tick br"></span>
+        <img src="images/valve-assembly-render.png" alt="3D rendered model of the relief valve assembly, showing the lever handle, spring housing, and flanged body">
+        <div class="figure-cap">FIG. 01 — Valve assembly, isometric view</div>
+      </div>
+      <div class="project-body">
+        <div class="project-eyebrow">Project 01</div>
+        <h3 class="project-title">Valve Assembly</h3>
+        <p class="project-desc">
+          Updated the drawings for a standard relief valve assembly in Creo Parametric,
+          modeling each component to the provided dimensions and producing a full set
+          of detailed drawings — including a 17-sheet assembly drawing with a complete
+          bill of materials. The biggest challenge was getting every part to mate
+          correctly; misaligned features meant redesigning and re-saving parts
+          repeatedly to keep the assembly consistent.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Creo Parametric</span>
+          <span class="tag">GD&amp;T</span>
+          <span class="tag">Assembly Drawing</span>
+        </div>
+        <div class="strip" style="grid-template-columns: repeat(2, 1fr);">
+          <img src="images/valve-section-cutaway.png" alt="Section view cutaway of the valve assembly showing internal spring and stem">
+          <img src="images/lever-arm-drawing.png" alt="Dimensioned engineering drawing of the lever arm component">
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 2: GAME BOARD / GAME PIECE MOVER -->
+    <article class="project reverse">
+      <div class="project-figure">
+        <span class="frame-tick tl"></span><span class="frame-tick br"></span>
+        <img src="images/crop-gameboard-3dmodel.png" alt="3D model of the full remote game board system, including the claw mover, turntable, and game pieces">
+        <div class="figure-cap">FIG. 02 — Remote game board, full system model</div>
+      </div>
+      <div class="project-body">
+        <div class="project-eyebrow">Project 02</div>
+        <h3 class="project-title">Game Board Design</h3>
+        <p class="project-desc">
+          Designed the game-piece-mover subsystem for a virtual board game built to let
+          two physically separated players play together. Modeled the rack-and-pinion
+          claw mechanism in Onshape, then 3D printed and wired it to an Arduino with a
+          stepper and servo motor. The hardest part was the code — synchronizing motor
+          timing so the claw could reliably grab and release a game piece.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Onshape</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Arduino</span>
+        </div>
+        <div class="strip">
+          <img src="images/gameboard-component-grid.png" alt="Grid of individual 3D printed components: frame, rack, pinion, claw, servo holder, rack support">
+          <img src="images/gameboard-triptych.png" alt="Photos of the printed game piece mover, a single game piece, and the final assembled board">
+          <img src="images/gameboard-challenge-photos.png" alt="Build photos showing wiring on a breadboard and the printed claw mechanism">
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 3: PHOTORESISTOR SENSOR -->
+    <article class="project">
+      <div class="project-figure">
+        <span class="frame-tick tl"></span><span class="frame-tick br"></span>
+        <img src="images/photoresistor-schematic.png" alt="Circuit schematic of the Arduino, photoresistor, LEDs, and servo motor">
+        <div class="figure-cap">FIG. 03 — Sensor circuit schematic</div>
+      </div>
+      <div class="project-body">
+        <div class="project-eyebrow">Project 03</div>
+        <h3 class="project-title">Photoresistor-Based Sensor</h3>
+        <p class="project-desc">
+          Built a device that identifies a flat material sample — journal cover,
+          notebook cover, or cardboard — from how much light it reflects. A
+          photoresistor circuit feeds readings into MATLAB, which classifies the
+          material with a simple decision tree and drives a servo to point at the
+          result. The trickiest part was the lighting itself: the decision thresholds
+          had to be reworked whenever the test location or ambient light changed.
+        </p>
+        <div class="project-tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">Sensor Design</span>
+        </div>
+        <div class="strip" style="grid-template-columns: repeat(2, 1fr);">
+          <img src="images/crop-photoresistor-photo.png" alt="Photo of the assembled photoresistor sensor circuit on a breadboard">
+          <img src="images/photoresistor-materials-challenge.png" alt="Output device showing labeled material classification results">
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">About</h2>
+    <div class="about-grid" style="margin-top: 1.8rem;">
+      <div class="about-text">
+        <p>
+          I'm a mechanical engineering student at the University of Kentucky with a
+          focus on CAD modeling and mechatronic systems. My coursework and personal
+          projects move between formal drafting — assembly drawings, GD&amp;T, bills of
+          materials — and hands-on builds that pair 3D-printed parts with Arduino
+          control and sensor feedback.
+        </p>
+        <p>
+          I'm currently working on a small boat prototype as part of an ongoing
+          research project, continuing to build out CAD and fabrication skills
+          alongside coursework.
+        </p>
+      </div>
+      <ul class="skills-list">
+        <li><span>CAD Modeling</span><span>Creo · Onshape</span></li>
+        <li><span>Embedded Control</span><span>Arduino · MATLAB</span></li>
+        <li><span>Fabrication</span><span>3D Printing</span></li>
+        <li><span>Drafting</span><span>GD&amp;T · BOM</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-pad" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="project-figure" style="padding: 0;">
+      <img src="images/boat-prototype.png" alt="3D model of a small boat prototype for ongoing research" style="height: 260px;">
+      <div class="figure-cap" style="padding: 0.55rem 0.6rem;">FIG. 04 — Boat prototype, current research</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; width:100%;">
+    <div class="footer-name">Tresor Nzerhumana — Engineering Projects</div>
+    <div class="footer-links">
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="#hero">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
